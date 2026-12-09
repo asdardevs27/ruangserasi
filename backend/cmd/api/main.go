@@ -2,6 +2,7 @@
 //
 //	go run ./cmd/api            # migrate up, then serve
 //	go run ./cmd/api migrate up|down|status|reset
+//	go run ./cmd/api seed [file]  # default seeds/dev.sql, development only
 package main
 
 import (
@@ -51,6 +52,21 @@ func run() error {
 
 	if err := database.Migrate(ctx, db, "up"); err != nil {
 		return err
+	}
+
+	if len(os.Args) > 1 && os.Args[1] == "seed" {
+		if !cfg.IsDev() {
+			return errors.New("seed hanya boleh dijalankan saat APP_ENV=development")
+		}
+		file := "seeds/dev.sql"
+		if len(os.Args) > 2 {
+			file = os.Args[2]
+		}
+		if err := database.ExecFile(ctx, cfg.DatabaseDSN, file); err != nil {
+			return err
+		}
+		slog.Info("seed selesai", "file", file)
+		return nil
 	}
 
 	srv := &http.Server{

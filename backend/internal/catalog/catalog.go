@@ -118,8 +118,8 @@ type scanner interface{ Scan(dest ...any) error }
 
 func scanProduct(s scanner) (Product, error) {
 	var (
-		p                         Product
-		sizes, photos             string
+		p                          Product
+		sizes, photos              string
 		available, rented, laundry int
 	)
 	err := s.Scan(&p.ID, &p.Slug, &p.Name, &p.Description,

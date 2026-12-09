@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"os"
 	"time"
 
 	"github.com/go-sql-driver/mysql"
@@ -46,6 +47,28 @@ func Open(ctx context.Context, dsn string) (*sql.DB, error) {
 		return nil, fmt.Errorf("gagal terhubung ke MySQL: %w", err)
 	}
 	return db, nil
+}
+
+// ExecFile runs a SQL script (several statements) on a dedicated connection
+// with multiStatements enabled. Used only by the dev "seed" command, so the
+// main pool never accepts multi-statement queries.
+func ExecFile(ctx context.Context, dsn, path string) error {
+	script, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	cfg, err := mysql.ParseDSN(dsn)
+	if err != nil {
+		return err
+	}
+	cfg.MultiStatements = true
+	db, err := sql.Open("mysql", cfg.FormatDSN())
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	_, err = db.ExecContext(ctx, string(script))
+	return err
 }
 
 // Migrate applies all pending migrations embedded in the binary.
