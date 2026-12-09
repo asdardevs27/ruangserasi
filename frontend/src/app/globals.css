@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+/* Design tokens — lihat ../../design.md §14 */
+@theme {
+  --color-cream-50: #fffcfa;
+  --color-cream-100: #fcf7f4;
+  --color-cream-200: #f5eeea;
+  --color-cream-300: #ede5e2;
+
+  --color-taupe-300: #cfc2b8;
+  --color-taupe-400: #af9c8e;
+  --color-taupe-500: #a08e80;
+  --color-taupe-600: #8a7a6e;
+  --color-taupe-700: #7a6a5e;
+  --color-taupe-800: #6b5c51;
+  --color-taupe-900: #5e524a;
+  --color-ink: #3b322c;
+
+  --color-success: #4e7a5e;
+  --color-success-bg: #e7f0ea;
+  --color-info: #9e5b66;
+  --color-info-bg: #f6e6e8;
+  --color-warning: #8c6a2e;
+  --color-warning-bg: #f7edd9;
+  --color-danger: #a8473f;
+  --color-danger-bg: #f8e3e0;
+
+  --font-display: var(--font-cormorant), "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgb(59 50 44 / 0.06);
+  --shadow-md: 0 8px 24px -8px rgb(59 50 44 / 0.14);
+  --shadow-emboss: inset 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 2px rgb(121 107 96 / 0.18);
+
+  --ease-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@layer base {
+  html {
+    background: var(--color-cream-100);
+    color: var(--color-ink);
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1.1;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-taupe-700);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-taupe-900);
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-taupe-700);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    box-shadow: var(--shadow-emboss);
+    transition: background-color 150ms var(--ease-soft);
+  }
+  .btn-primary:hover {
+    background: var(--color-taupe-800);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0 1.25rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-taupe-300);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    transition: background-color 150ms var(--ease-soft);
+  }
+  .btn-secondary:hover {
+    background: var(--color-cream-200);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
